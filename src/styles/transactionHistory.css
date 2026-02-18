@@ -1,0 +1,362 @@
+/* Transaction Container */
+.transaction-container {
+  /* width: 80%; */
+  padding: 0 16px 20px 16px;
+  background: transparent;
+}
+
+.transaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.transaction-title {
+  margin: 0;
+  font-size: 20px;
+  color: #1a202c;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.refresh-btn-tx {
+  padding: 8px 14px;
+  background-color: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.refresh-btn-tx:hover:not(:disabled) {
+  background-color: #1e3a8a;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+  transform: translateY(-2px);
+}
+
+.refresh-btn-tx:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loader */
+.loader-container-tx {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+}
+
+.loader-tx {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #ddd56d;
+  border-radius: 50%;
+  animation: spin-tx 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin-tx {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-container-tx p {
+  color: #6b7280;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Error State */
+.error-container-tx {
+  padding: 12px;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  border-left: 4px solid #dc2626;
+}
+
+.error-message-tx {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.error-icon-tx {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.error-message-tx p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.retry-btn-tx {
+  background-color: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.retry-btn-tx:hover {
+  background-color: #1e3a8a;
+}
+
+/* Transactions List */
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.transaction-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  background: #f9fafb;
+}
+
+.transaction-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.transaction-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.transaction-description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.description-text {
+  margin: 0;
+  font-size: 14px;
+  color: #1a202c;
+  font-weight: 500;
+}
+
+.transaction-date {
+  margin: 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.transaction-amount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 120px;
+  justify-content: flex-end;
+}
+
+.transaction-amount.debit {
+  color: #dc2626;
+}
+
+.transaction-amount.credit {
+  color: #059669;
+}
+
+.amount-value {
+  font-family: 'Courier New', monospace;
+}
+
+.transaction-refresh-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px 8px;
+  margin-left: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  opacity: 0;
+  color: #1e40af;
+}
+
+.transaction-item:hover .transaction-refresh-btn {
+  opacity: 1;
+}
+
+.transaction-refresh-btn:hover:not(:disabled) {
+  background-color: #dbeafe;
+  transform: rotate(180deg);
+}
+
+.transaction-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 8px;
+  border: 1px dashed #e5e7eb;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty-state::before {
+  content: '📊';
+  display: block;
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Responsive */
+/* Tablet - min-width 481px */
+@media (min-width: 481px) {
+  .transaction-container {
+    padding: 14px 12px;
+  }
+
+  .transaction-header {
+    margin-bottom: 14px;
+  }
+
+  .transaction-title {
+    font-size: 16px;
+  }
+
+  .refresh-btn-tx {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  .transaction-item {
+    padding: 12px;
+  }
+
+  .description-text {
+    font-size: 13px;
+  }
+
+  .transaction-date {
+    font-size: 11px;
+  }
+
+  .transaction-amount {
+    font-size: 13px;
+    min-width: 100px;
+  }
+}
+
+/* Desktop - min-width 769px */
+@media (min-width: 769px) {
+  .transaction-container {
+    /* width: 100%; */
+    padding: 0 16px 20px 16px;
+    background: transparent;
+  }
+
+  .transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+
+  .transaction-title {
+    margin: 0;
+    font-size: 20px;
+    color: #1a202c;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  .refresh-btn-tx {
+    padding: 8px 14px;
+    background-color: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .refresh-btn-tx:hover:not(:disabled) {
+    background-color: #1e3a8a;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .transaction-item {
+    padding: 14px;
+  }
+
+  .description-text {
+    font-size: 14px;
+  }
+
+  .transaction-date {
+    font-size: 12px;
+  }
+
+  .transaction-amount {
+    font-size: 14px;
+    min-width: 120px;
+  }
+}

@@ -1,0 +1,355 @@
+/* Dashboard Wrapper */
+.dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: auto;
+  background: transparent;
+  padding: 16px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+}
+
+.dashboard-card {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header Section */
+/* .dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+} */
+
+/* .dashboard-title {
+  margin: 0;
+  font-size: 20px;
+  color: #1a202c;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  align-items: center;
+} */
+
+.dashboard-header {
+  background-color: #f4c430;   
+  display: flex;
+  justify-content: center;    
+  align-items: center;        
+  height: 70px;               
+}
+
+.dashboard-title {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+}
+/* Buttons */
+.refresh-btn,
+.retry-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.refresh-btn {
+  background-color: #1e40af;
+  color: white;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: #1e3a8a;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+  transform: translateY(-2px);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.retry-btn {
+  background-color: #1e40af;
+  color: white;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.retry-btn:hover {
+  background-color: #1e3a8a;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Loader */
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 400px;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #e5e7eb;
+  border-top: 3px solid #1e40af;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-container p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Error State */
+.error-container {
+  padding: 16px;
+  background-color: #fef2f2;
+  border-radius: 8px;
+  border-left: 4px solid #dc2626;
+}
+
+.error-message {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.error-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.error-message p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Account Details */
+.account-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.detail-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.detail-section:hover {
+  background: linear-gradient(135deg, #f3f4f6 0%, #eff2f5 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-refresh-btn {
+  padding: 6px 10px;
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.detail-section:hover .detail-refresh-btn {
+  opacity: 1;
+}
+
+.detail-refresh-btn:hover {
+  background-color: #dbeafe;
+  border-color: #60a5fa;
+  transform: rotate(180deg);
+}
+
+.detail-refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.detail-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.detail-value {
+  margin: 0;
+  font-size: 15px;
+  color: #1a202c;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.account-number {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+  color: #1e40af;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.balance {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* Tablet Responsive - min-width 481px */
+@media (min-width: 481px) {
+  .dashboard-container {
+    padding: 12px 10px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 12px;
+  }
+
+  .dashboard-title {
+    font-size: 16px;
+  }
+
+  .refresh-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .account-details {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .detail-section {
+    padding: 10px;
+  }
+
+  .detail-refresh-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+    margin-left: 6px;
+  }
+
+  .detail-value {
+    font-size: 12px;
+  }
+
+  .detail-label {
+    font-size: 8px;
+  }
+}
+
+/* Desktop Responsive - min-width 769px */
+@media (min-width: 769px) {
+  .dashboard-container {
+    padding: 16px 16px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 16px;
+  }
+
+  .dashboard-title {
+    font-size: 20px;
+  }
+
+  .refresh-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .account-details {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .detail-section {
+    padding: 14px;
+  }
+
+  .detail-refresh-btn {
+    padding: 6px 10px;
+    font-size: 14px;
+    margin-left: 8px;
+  }
+
+  .detail-value {
+    font-size: 15px;
+  }
+
+  .detail-label {
+    font-size: 9px;
+  }
+}
